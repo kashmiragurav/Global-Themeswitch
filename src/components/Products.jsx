@@ -12,7 +12,7 @@ function Products() {
       return;
     }
 
-    alert(`Product Added: ${product}`);
+    alert('Product Added: ${product}');//popup alert in browser
 
     setProduct("");
     setError("");
@@ -21,12 +21,10 @@ function Products() {
   return (
     <div>
       <h2>Products Page</h2>
-
+      <br></br>
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Enter Product Name"
-          value={product}
+        <input type="text" placeholder="Enter Product Name"
+         value={product}
           onChange={(e) => {
             setProduct(e.target.value);
             setError("");
@@ -36,6 +34,11 @@ function Products() {
         {error && <p style={{ color: "red" }}>{error}</p>}
 
         <button type="submit">Add Product</button>
+        <br></br>
+        <br></br>
+
+        <h4>Products Page Loaded</h4>
+
       </form>
     </div>
   );

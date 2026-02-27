@@ -1,25 +1,23 @@
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeContext";
-import { PageContext } from "../context/PageContext";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const { toggleTheme, theme } = useContext(ThemeContext);
-  const { setPage } = useContext(PageContext);
 
   return (
     <div className="navbar">
       <h2>My Store</h2>
 
       <div className="nav-buttons">
-        <button onClick={() => setPage("products")}>
-          Products
-        </button>
+        <Link to="/">
+          <button>Products</button>
+        </Link>
 
-        <button onClick={() => setPage("categories")}>
-          Categories
-        </button>
-
-        <button onClick={toggleTheme}>
+        <Link to="/categories">
+          <button>Categories</button>
+        </Link>
+       <button onClick={toggleTheme}>
           {theme === "light" ? "Dark Mode" : "Light Mode"}
         </button>
       </div>

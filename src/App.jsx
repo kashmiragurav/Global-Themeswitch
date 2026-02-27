@@ -1,19 +1,20 @@
-import { ThemeProvider } from "./context/ThemeContext";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
-import Content from "./components/Content";
+import Products from "./components/Products";
+import Categories from "./components/Categories";
 
 function App() {
   return (
-    <ThemeProvider>
-      <div className="app-layout">
-        <Navbar />
-        <div className="main-section">
-          <Sidebar />
-          <Content />
-        </div>
+    <div className="app-layout">
+      <Navbar />
+
+      <div className="main-section">
+        <Routes>
+          <Route path="/" element={<Products />} />
+          <Route path="/categories" element={<Categories />} />
+        </Routes>
       </div>
-    </ThemeProvider>
+    </div>
   );
 }
 
